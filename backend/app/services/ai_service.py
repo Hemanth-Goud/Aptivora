@@ -20,7 +20,8 @@ from app.schemas.question import QuestionContent
 logger = logging.getLogger("aptivora")
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-BACKUP_MODEL = "gemini-3.5-flash-lite"  # tried when the main model is busy or out of quota
+# Tried in this order after GEMINI_MODEL when it is busy or out of quota.
+BACKUP_MODELS = ("gemini-3.5-flash-lite", "gemini-3.8-flash")
 QUESTION_BANK = json.loads(
     (Path(__file__).parent.parent / "database" / "question_bank.json").read_text(encoding="utf-8")
 )
@@ -76,7 +77,7 @@ def _ask_gemini(model: str, prompt: str, schema: dict) -> dict:
             GEMINI_URL.format(model=model),
             headers={"x-goog-api-key": get_settings().gemini_api_key},
             json=body,
-            timeout=45,
+            timeout=30,
         )
     except httpx.HTTPError as error:
         logger.warning("Gemini %s could not be reached: %s", model, type(error).__name__)
@@ -165,7 +166,7 @@ def generate_questions(
     reason = "no AI key is configured on this server"
     if settings.gemini_api_key:
         prompt = _question_prompt(course, topic, difficulty, count, material)
-        for model in dict.fromkeys([settings.gemini_model, BACKUP_MODEL]):
+        for model in dict.fromkeys([settings.gemini_model, *BACKUP_MODELS]):
             try:
                 questions = validate_questions(_ask_gemini(model, prompt, QUESTION_SCHEMA), count)
             except AIUnavailable as error:
@@ -207,7 +208,7 @@ def generate_study_plan(topic: str, percentage: float, advice: str, materials: l
             "Write a friendly study plan with 3 to 5 short, practical steps in simple English. "
             "Mention only materials from that list."
         )
-        for model in dict.fromkeys([settings.gemini_model, BACKUP_MODEL]):
+        for model in dict.fromkeys([settings.gemini_model, *BACKUP_MODELS]):
             try:
                 plan = _Plan.model_validate(_ask_gemini(model, prompt, PLAN_SCHEMA))
                 return "\n".join(step.strip() for step in plan.steps), "gemini"

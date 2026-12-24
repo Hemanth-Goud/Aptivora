@@ -21,6 +21,6 @@ services:
       - key: GEMINI_API_KEY # paste the Google AI Studio key
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-3.8-flash
+        value: gemini-3.5-flash-lite
       - key: PROTECT_DEMO_ACCOUNTS
         value: "true"
