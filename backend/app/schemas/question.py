@@ -38,9 +38,11 @@ class QuestionStatusIn(BaseModel):
 class GenerateIn(BaseModel):
     topic_id: int
     difficulty: Difficulty
-    count: int = Field(ge=1, le=10)
+    count: int = Field(ge=1, le=20)
     question_type: Literal["mcq"] = "mcq"
     material_id: int | None = None  # optional: base the questions on this material
+    instructions: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] = ""
+    allow_demo: bool = False  # True = the instructor agreed to stored demo questions if the AI fails
 
 
 class OptionOut(BaseModel):

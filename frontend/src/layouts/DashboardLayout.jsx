@@ -1,5 +1,5 @@
 import {
-  BarChart3, BookOpen, ClipboardCheck, ClipboardList, FileText, GraduationCap, LayoutDashboard, Library, Lightbulb,
+  BarChart3, BookOpen, Bot, ClipboardCheck, ClipboardList, FileText, GraduationCap, LayoutDashboard, Library, Lightbulb,
   LogOut, Menu, Sparkles, TrendingUp, UserCog, UserRound, Users, X,
 } from 'lucide-react'
 import { Suspense, useEffect, useState } from 'react'
@@ -18,6 +18,7 @@ const MENUS = {
     ['courses', 'Courses', BookOpen],
     ['assessments', 'Assessments', ClipboardList],
     ['reports', 'Reports', BarChart3],
+    ['assistant', 'AI assistant', Bot],
   ],
   instructor: [
     ['', 'Dashboard', LayoutDashboard],
@@ -27,6 +28,7 @@ const MENUS = {
     ['assessments', 'Assessments', ClipboardList],
     ['students', 'Students', Users],
     ['reports', 'Results and reports', BarChart3],
+    ['assistant', 'AI assistant', Bot],
   ],
   student: [
     ['', 'Dashboard', LayoutDashboard],
@@ -36,6 +38,7 @@ const MENUS = {
     ['results', 'Results', ClipboardCheck],
     ['progress', 'My progress', TrendingUp],
     ['recommendations', 'Recommendations', Lightbulb],
+    ['assistant', 'AI assistant', Bot],
   ],
 }
 

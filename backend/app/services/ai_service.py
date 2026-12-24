@@ -34,12 +34,13 @@ QUESTION_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
+                    # The explanation comes first, so the model works out the answer before it marks one.
                     "text": {"type": "string"},
+                    "explanation": {"type": "string"},
                     "options": {"type": "array", "items": {"type": "string"}, "minItems": 4, "maxItems": 4},
                     "correct_index": {"type": "integer", "minimum": 0, "maximum": 3},
-                    "explanation": {"type": "string"},
                 },
-                "required": ["text", "options", "correct_index", "explanation"],
+                "required": ["text", "explanation", "options", "correct_index"],
             },
         }
     },
@@ -55,8 +56,8 @@ PLAN_SCHEMA = {
 DIFFICULTY_GUIDE = {
     "easy": "Ask about one basic fact or definition.",
     "medium": "Ask the student to apply an idea to a small example.",
-    "hard": "Give a short situation or piece of code and ask for its result, its mistake or the best solution. "
-    "It must need two or more steps of thinking, but the wording must stay clear.",
+    "hard": "Show a short, complete piece of code or a real situation. Ask which option names the mistake or is the "
+    "best solution. Do not ask the student to count rows or calculate numbers.",
 }
 
 
@@ -72,14 +73,8 @@ class Generated:
     notice: str
 
 
-def _ask_gemini(model: str, prompt: str, schema: dict) -> dict:
-    """Send one prompt and return the JSON reply. The key stays on the server."""
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}}
-        },
-    }
+def _call_gemini(model: str, body: dict) -> str:
+    """Send one request to Gemini and return the text of its reply. The key stays on the server."""
     try:
         response = httpx.post(
             GEMINI_URL.format(model=model),
@@ -101,11 +96,26 @@ def _ask_gemini(model: str, prompt: str, schema: dict) -> dict:
     try:
         parts = response.json()["candidates"][0]["content"]["parts"]
         # Skip "thought" parts: they are the model's notes, not its answer.
-        reply = json.loads("".join(part.get("text", "") for part in parts if not part.get("thought")))
+        return "".join(part.get("text", "") for part in parts if not part.get("thought"))
+    except (KeyError, IndexError, TypeError, AttributeError, ValueError) as error:
+        logger.warning("Gemini %s sent an empty or unknown reply", model)
+        raise AIUnavailable("the AI did not give an answer") from error
+
+
+def _ask_gemini(model: str, prompt: str, schema: dict) -> dict:
+    """Send one prompt and return the JSON reply."""
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}}
+        },
+    }
+    try:
+        reply = json.loads(_call_gemini(model, body))
         if not isinstance(reply, dict):
             raise TypeError
         return reply
-    except (KeyError, IndexError, TypeError, AttributeError, ValueError) as error:
+    except (TypeError, ValueError) as error:
         logger.warning("Gemini %s sent a reply that was not valid JSON", model)
         raise AIUnavailable("the AI reply was not in the expected format") from error
 
@@ -129,7 +139,13 @@ def validate_questions(reply: dict, count: int) -> list[QuestionContent]:
 
 
 def _question_prompt(
-    course: str, topic: str, difficulty: str, count: int, material: str | None, already_used: set[str]
+    course: str,
+    topic: str,
+    difficulty: str,
+    count: int,
+    material: str | None,
+    already_used: set[str],
+    instructions: str,
 ) -> str:
     prompt = (
         f"You write exam questions for the course '{course}'.\n"
@@ -139,6 +155,8 @@ def _question_prompt(
         "explanation of why it is correct. Place the correct option at varied positions. "
         "Use clear, simple English. Do not use 'all of the above' or 'none of the above'.\n"
     )
+    if instructions:
+        prompt += f"The instructor also asks: {instructions}\n"
     if already_used:
         existing = "\n".join(f"- {text[:200]}" for text in sorted(already_used)[:40])
         prompt += (
@@ -177,12 +195,20 @@ def _demo_questions(topic: str, difficulty: str, count: int, already_used: set[s
 
 
 def generate_questions(
-    course: str, topic: str, difficulty: str, count: int, material: str | None, already_used: set[str]
+    course: str,
+    topic: str,
+    difficulty: str,
+    count: int,
+    material: str | None,
+    already_used: set[str],
+    instructions: str = "",
+    allow_demo: bool = False,
 ) -> Generated:
+    """Write new questions with live AI. With a key, stored questions are used only if the person agrees."""
     settings = get_settings()
     reason = "no AI key is configured on this server"
     if settings.gemini_api_key:
-        prompt = _question_prompt(course, topic, difficulty, count, material, already_used)
+        prompt = _question_prompt(course, topic, difficulty, count, material, already_used, instructions)
         for model in dict.fromkeys([settings.gemini_model, *BACKUP_MODELS]):
             try:
                 questions = validate_questions(_ask_gemini(model, prompt, QUESTION_SCHEMA), count)
@@ -193,6 +219,8 @@ def generate_questions(
             if len(questions) < count:
                 notice += f" You asked for {count}, but the rest did not pass our checks."
             return Generated(questions, "gemini", model, notice)
+        if not allow_demo:
+            raise HTTPException(503, f"The AI could not write questions because {reason}. Please try again.")
 
     questions = _demo_questions(topic, difficulty, count, already_used)
     if not questions:
@@ -238,3 +266,38 @@ def generate_study_plan(topic: str, percentage: float, advice: str, materials: l
         "Solve five practice exercises, then explain one answer out loud.",
     ]
     return "\n".join(steps), "template"
+
+
+CHAT_INSTRUCTIONS = (
+    "You are the Aptivora AI assistant, a friendly helper on a learning website. The person you are "
+    "talking to is a {role}. Their courses: {courses}. You may answer questions on any subject, not only "
+    "these courses. Use clear, simple English and short paragraphs. Explain step by step when it helps, and "
+    "put code in code blocks. If you are not sure, say so. You cannot see or change anything on the website, "
+    "such as scores, exams or accounts, so never pretend that you can."
+)
+
+
+def chat(role: str, courses: list[str], messages: list[tuple[str, str]]) -> tuple[str, str]:
+    """Answer the last message of a conversation. Return (reply, model). There are no stored answers."""
+    settings = get_settings()
+    if not settings.gemini_api_key:
+        raise AIUnavailable("no AI key is configured on this server")
+    instructions = CHAT_INSTRUCTIONS.format(role=role, courses=", ".join(courses) or "none yet")
+    body = {
+        "systemInstruction": {"parts": [{"text": instructions}]},
+        # Gemini calls the two speakers "user" and "model".
+        "contents": [
+            {"role": "user" if sender == "user" else "model", "parts": [{"text": text}]}
+            for sender, text in messages
+        ],
+        "generationConfig": {"maxOutputTokens": 4096},
+    }
+    problem = AIUnavailable("the AI did not give an answer")
+    for model in dict.fromkeys([settings.gemini_model, *BACKUP_MODELS]):
+        try:
+            reply = _call_gemini(model, body).strip()
+            if reply:
+                return reply, model
+        except AIUnavailable as error:
+            problem = error
+    raise problem

@@ -31,6 +31,7 @@ const Exam = lazy(() => import('./pages/student/Exam'))
 const StudentResults = lazy(() => import('./pages/student/Results'))
 const Progress = lazy(() => import('./pages/student/Progress'))
 const Recommendations = lazy(() => import('./pages/student/Recommendations'))
+const Assistant = lazy(() => import('./pages/shared/Assistant'))
 const Reports = lazy(() => import('./pages/shared/Reports'))
 const ResultDetail = lazy(() => import('./pages/shared/ResultDetail'))
 const Profile = lazy(() => import('./pages/shared/Profile'))
@@ -70,6 +71,7 @@ export default function App() {
           <Route path="assessments" element={<AdminAssessments />} />
           <Route path="reports" element={<Reports />} />
           <Route path="results/:attemptId" element={<ResultDetail />} />
+          <Route path="assistant" element={<Assistant />} />
           <Route path="profile" element={<Profile />} />
         </Route>
       </Route>
@@ -88,6 +90,7 @@ export default function App() {
           <Route path="students/:studentId" element={<StudentProfile />} />
           <Route path="reports" element={<Reports />} />
           <Route path="results/:attemptId" element={<ResultDetail />} />
+          <Route path="assistant" element={<Assistant />} />
           <Route path="profile" element={<Profile />} />
         </Route>
       </Route>
@@ -104,6 +107,7 @@ export default function App() {
           <Route path="results/:attemptId" element={<ResultDetail />} />
           <Route path="progress" element={<Progress />} />
           <Route path="recommendations" element={<Recommendations />} />
+          <Route path="assistant" element={<Assistant />} />
           <Route path="profile" element={<Profile />} />
         </Route>
       </Route>

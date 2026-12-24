@@ -34,6 +34,7 @@ These are fictional accounts for evaluation. Their passwords are locked so that 
 - **Instructor:** organise topics and materials, generate and approve questions, build and publish assessments, release results, follow each student.
 - **Student:** study course materials, take timed exams, review results, track progress and follow recommendations.
 - **AI questions:** Google Gemini writes MCQs from a topic, a difficulty level or a learning material. Every question starts as a draft and needs an instructor's approval.
+- **AI assistant:** every role can type any question and get a live answer from Gemini.
 - **Exam rules:** the timer is stored in the database, answers are saved one by one, and duplicate submissions are blocked twice (in code and by the database).
 - **Search, filters, reports and CSV export.**
 
@@ -207,7 +208,8 @@ The frontend goes to Vercel, the backend to Render and the database to Neon. All
 
 ## Known limitations
 
-- When Gemini has no key, no quota or an error, the app offers **pre-written demo questions**. They exist for nine topics only, ignore the selected material, and are always labelled as not being AI output.
+- The **AI assistant** needs a Gemini key and has no stored answers. It can make mistakes, it does not see students' marks, and it is closed for a student during an assessment. The chat is kept only in the browser tab.
+- The free Gemini plan has limits. When live AI fails, the app says why and lets the instructor try again. **Pre-written demo questions** are used only when the instructor chooses them, or when no key is set. They exist for nine topics only, ignore the selected material, and are always labelled as not being AI output.
 - The free backend sleeps after 15 minutes without visitors. The next visit can take about a minute.
 - Uploaded files are stored in the database (5 MB each) because the free server deletes local files. Large collections would need a file storage service.
 - Text for the AI is read from PDF, DOCX, TXT and MD files. Scanned pages, PowerPoint files and images can be shared with students but not used for questions.
@@ -219,5 +221,5 @@ The frontend goes to Vercel, the backend to Render and the database to Neon. All
 ## AI usage declaration
 
 - **During development:** the source code, tests, documentation, demo content and the pre-written demo questions were produced with **Claude (Anthropic)**, an AI coding assistant, following my written specification and the assignment document. _Add here, in your own words, what you reviewed, changed and tested yourself._
-- **Inside the application:** Google Gemini generates questions and optional study plans when an API key is configured. Scores, statistics and the below-50% rule are ordinary code and do not use AI.
+- **Inside the application:** Google Gemini generates questions, optional study plans and the AI assistant's answers when an API key is configured. Scores, statistics and the below-50% rule are ordinary code and do not use AI.
 - **Seeded questions** in the demo database come from the pre-written bank and are labelled "Demo question, not live AI".

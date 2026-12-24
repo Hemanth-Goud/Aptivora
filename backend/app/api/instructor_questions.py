@@ -78,7 +78,14 @@ def generate(data: GenerateIn, user: InstructorUser, db: DbSession):
     db.commit()  # give the database connection back while we wait for the AI
 
     generated = generate_questions(
-        course.title, topic.name, data.difficulty, data.count, material_text, already_used
+        course.title,
+        topic.name,
+        data.difficulty,
+        data.count,
+        material_text,
+        already_used,
+        data.instructions,
+        data.allow_demo,
     )
     questions = [
         question_service.build_question(

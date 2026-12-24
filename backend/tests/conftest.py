@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import text
 
 import app.models  # noqa: F401
-from app.core.rate_limit import ai_requests, failed_logins
+from app.core.rate_limit import ai_requests, chat_messages, failed_logins
 from app.core.security import create_access_token, hash_password
 from app.database.session import Base, SessionLocal, engine
 from app.main import app as fastapi_app
@@ -40,6 +40,7 @@ def clean_database(tables):
         connection.execute(text(f"TRUNCATE {names} RESTART IDENTITY CASCADE"))
     failed_logins.reset()
     ai_requests.reset()
+    chat_messages.reset()
 
 
 @pytest.fixture

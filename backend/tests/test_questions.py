@@ -73,7 +73,11 @@ def test_gemini_reply_is_validated_before_saving(monkeypatch, instructor, topic)
 @pytest.mark.parametrize("reply, status", [("not json", 200), ("[]", 200), ('{"questions": 5}', 200), ("", 429), ("", 500)])
 def test_ai_failures_fall_back_honestly(monkeypatch, instructor, topic, reply, status):
     calls = fake_gemini(monkeypatch, reply, status)
-    data = generate(instructor, topic).json()
+    refused = generate(instructor, topic)
+    assert refused.status_code == 503  # stored questions are never used without asking
+    assert instructor.get("/instructor/questions").json() == []
+    calls.clear()
+    data = generate(instructor, topic, allow_demo=True).json()
     assert data["source"] == "demo_bank"
     assert "not AI output" in data["notice"]
     assert len(calls) == 2  # the main model, then the backup model
@@ -85,6 +89,12 @@ def test_material_text_is_sent_to_the_ai(monkeypatch, instructor, topic):
     calls = fake_gemini(monkeypatch, json.dumps({"questions": [GOOD]}))
     generate(instructor, topic, material_id=material["id"])
     assert "Loops repeat work." in calls[0][1]["json"]["contents"][0]["parts"][0]["text"]
+
+
+def test_typed_instructions_reach_the_ai(monkeypatch, instructor, topic):
+    calls = fake_gemini(monkeypatch, json.dumps({"questions": [GOOD]}))
+    generate(instructor, topic, instructions="Use cricket examples.")
+    assert "Use cricket examples." in calls[0][1]["json"]["contents"][0]["parts"][0]["text"]
 
 
 def test_the_ai_is_told_which_questions_already_exist(monkeypatch, instructor, topic):

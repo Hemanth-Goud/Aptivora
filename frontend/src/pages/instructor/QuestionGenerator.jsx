@@ -1,26 +1,27 @@
-import { Info, Library, Sparkles } from 'lucide-react'
+import { Info, Library, RotateCcw, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import QuestionReview from '../../components/QuestionReview'
 import { Button, Card, Empty, Field, Loading, PageHeader } from '../../components/ui'
 import { useFeedback } from '../../context/FeedbackContext'
 import { useApi } from '../../hooks/useApi'
 import { useMyTopics } from '../../hooks/useMyTopics'
-import { api } from '../../services/api'
+import { api, errorMessage } from '../../services/api'
 import { capitalize } from '../../services/format'
 
 export default function QuestionGenerator() {
   const { courses, topics, loading } = useMyTopics()
   const { failure } = useFeedback()
   const health = useApi('/health')
-  const [form, setForm] = useState({ course_id: '', topic_id: '', difficulty: 'easy', count: 5, material_id: '' })
+  const [form, setForm] = useState({ course_id: '', topic_id: '', difficulty: 'easy', count: 5, material_id: '', instructions: '' })
+  const [problem, setProblem] = useState('') // why live AI failed
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
   const materials = useApi(form.course_id ? '/instructor/materials' : null, { course_id: form.course_id })
   const set = (changes) => setForm({ ...form, ...changes })
 
-  async function generate(event) {
-    event.preventDefault()
+  async function generate(allowDemo) {
     setBusy(true)
+    setProblem('')
     setResult(null)
     try {
       const { data } = await api.post('/instructor/questions/generate', {
@@ -29,10 +30,13 @@ export default function QuestionGenerator() {
         count: Number(form.count),
         question_type: 'mcq',
         material_id: form.material_id ? Number(form.material_id) : null,
+        instructions: form.instructions,
+        allow_demo: allowDemo,
       })
       setResult(data)
     } catch (error) {
-      failure(error)
+      if (error.response?.status === 503) setProblem(errorMessage(error))
+      else failure(error)
     } finally {
       setBusy(false)
     }
@@ -60,7 +64,7 @@ export default function QuestionGenerator() {
       </PageHeader>
       <div className="grid items-start gap-6 xl:grid-cols-[22rem_1fr]">
         <Card className="xl:sticky xl:top-6">
-          <form onSubmit={generate} className="space-y-4">
+          <form onSubmit={(event) => { event.preventDefault(); generate(false) }} className="space-y-4">
             <Field label="Course" as="select" required value={form.course_id} onChange={(event) => set({ course_id: event.target.value, topic_id: '', material_id: '' })}>
               <option value="">Choose a course</option>
               {courses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}
@@ -73,6 +77,7 @@ export default function QuestionGenerator() {
               <option value="">Use the topic only</option>
               {readable.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
             </Field>
+            <Field label="Tell the AI what you want (optional)" as="textarea" maxLength={500} placeholder="Example: use cricket scores in the questions" value={form.instructions} onChange={(event) => set({ instructions: event.target.value })} hint={live ? undefined : 'Used only when live AI is available.'} />
             <fieldset>
               <legend className="mb-1.5 text-sm font-semibold text-navy-900">Difficulty</legend>
               <div className="grid grid-cols-3 gap-2">
@@ -85,14 +90,14 @@ export default function QuestionGenerator() {
               </div>
             </fieldset>
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Questions" type="number" min={1} max={10} required value={form.count} onChange={(event) => set({ count: event.target.value })} />
+              <Field label="Questions" type="number" min={1} max={20} required value={form.count} onChange={(event) => set({ count: event.target.value })} />
               <Field label="Type" as="select" value="mcq" onChange={() => {}}><option value="mcq">MCQ</option></Field>
             </div>
             <Button type="submit" icon={Sparkles} busy={busy} className="w-full">{busy ? 'Generating' : 'Generate questions'}</Button>
             {health.data && (
               <p className="flex gap-2 text-xs leading-relaxed text-slate-500">
                 <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                {live ? 'Live AI is on (Google Gemini). If it fails, you will get labelled demo questions.' : 'Live AI is off because this server has no AI key. You will get pre-written demo questions, clearly labelled.'}
+                {live ? 'Live AI is on. Google Gemini writes new questions each time.' : 'Live AI is off because this server has no AI key. You will get pre-written demo questions, clearly labelled.'}
               </p>
             )}
           </form>
@@ -100,7 +105,17 @@ export default function QuestionGenerator() {
 
         <div>
           {busy && <Card><Loading label="Writing and checking questions" /></Card>}
-          {!busy && !result && (
+          {!busy && problem && (
+            <Card>
+              <Empty icon={Info} title="Live AI is not available right now" message={problem}>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Button icon={RotateCcw} onClick={() => generate(false)}>Try again</Button>
+                  <Button variant="secondary" onClick={() => generate(true)}>Use stored demo questions</Button>
+                </div>
+              </Empty>
+            </Card>
+          )}
+          {!busy && !result && !problem && (
             <Card><Empty icon={Sparkles} title="Your draft questions will appear here" message="Nothing is shown to students until you approve the questions and publish an assessment." /></Card>
           )}
           {!busy && result && (

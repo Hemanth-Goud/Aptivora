@@ -44,3 +44,4 @@ class RateLimiter:
 
 failed_logins = RateLimiter(limit=10, window_seconds=300)
 ai_requests = RateLimiter(limit=30, window_seconds=3600)
+chat_messages = RateLimiter(limit=60, window_seconds=3600)

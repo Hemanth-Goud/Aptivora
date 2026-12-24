@@ -60,4 +60,4 @@
 
 ## Extra features
 
-Practice quizzes, study plans, CSV export, activity feed, password change, protected demo accounts, login rate limit, health check and a Postman collection.
+AI assistant (chatbot) for all roles, practice quizzes, study plans, CSV export, activity feed, password change, protected demo accounts, login rate limit, health check and a Postman collection.

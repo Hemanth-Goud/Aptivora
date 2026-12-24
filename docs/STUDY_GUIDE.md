@@ -85,7 +85,7 @@ Every feature follows this path. If you can explain it, you can explain the whol
 2. `_ask_gemini()` sends the prompt with a **schema**, which describes the JSON we want back.
 3. `validate_questions()` checks each question with the `QuestionContent` rules: four different options, one valid correct answer, an explanation. Bad questions are dropped.
 4. Good questions are saved as **drafts**.
-5. If the main model fails, a backup model is tried. If that fails too, pre-written demo questions are used and `source` is saved as `demo_bank`, so the screen can say so.
+5. If the main model fails, a backup model is tried. If that fails too, the instructor sees the reason and can try again or choose the pre-written demo questions. Those are saved with `source` set to `demo_bank`, so the screen can say so. Without a key, demo questions are used directly, with a notice.
 
 **Test it.** `pytest tests/test_questions.py`. The tests replace Gemini with a fake, so they need no key.
 
@@ -93,11 +93,28 @@ Every feature follows this path. If you can explain it, you can explain the whol
 - *Why validate if we sent a schema?* AI output is outside input. It can be cut off, repeated or wrong.
 - *Where is the API key?* Only in the server's environment. The browser asks our API, and our API asks Gemini.
 - *Can validation prove that an answer is true?* No. It checks the shape, not the facts. That is why a person must approve.
-- *What if Gemini is down?* The user gets labelled demo questions, or a clear message when the topic has none.
+- *What if Gemini is down?* The instructor sees why, and can try again or choose labelled demo questions.
 
 **Exercise.** Raise the maximum from 10 to 15 questions. Look in `GenerateIn` and the number box in `QuestionGenerator.jsx`.
 
 ---
+
+### The AI assistant (chatbot)
+
+**What it does:** any logged-in user types a question and Gemini answers. Nothing is stored in advance.
+
+**How it works**
+
+1. `Assistant.jsx` keeps the conversation in the browser tab and sends the latest messages to `POST /api/chat`.
+2. `api/chat.py` checks the login, the hourly limit, and that a student has no assessment running.
+3. `ai_service.chat()` adds the instructions, the role and the course names, then asks Gemini. If all models fail, the API returns 503 and the page shows "Try again".
+
+**Questions you may be asked**
+
+- *Why send the old messages again?* Gemini does not remember earlier requests. The conversation gives it the context.
+- *Why does the browser not call Gemini directly?* The API key would be visible to everyone.
+- *Can a student cheat with it?* The server refuses the chat while that student's assessment is running. It cannot stop another website or phone.
+- *Can the AI's answer harm the page?* No. Answers are shown as formatted text, and HTML inside them is never run.
 
 ## Module 4: Assessments and the exam
 

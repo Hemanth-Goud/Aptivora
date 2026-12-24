@@ -1,13 +1,23 @@
 import axios from 'axios'
 
 const TOKEN_KEY = 'aptivora_token'
+const CHAT_KEY = 'aptivora_chat'
 
 // sessionStorage survives a page refresh but is separate for each browser tab.
 // That is safer than localStorage, and lets you demo three roles in three tabs.
 export const tokenStore = {
   get: () => sessionStorage.getItem(TOKEN_KEY),
   set: (token) => sessionStorage.setItem(TOKEN_KEY, token),
-  clear: () => sessionStorage.removeItem(TOKEN_KEY),
+  clear: () => {
+    sessionStorage.removeItem(TOKEN_KEY)
+    sessionStorage.removeItem(CHAT_KEY) // the next person must not see this chat
+  },
+}
+
+/** Keeps the AI chat while you visit other pages or refresh. */
+export const chatStore = {
+  get: () => JSON.parse(sessionStorage.getItem(CHAT_KEY) ?? '[]'),
+  set: (messages) => tokenStore.get() && sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages)),
 }
 
 export const api = axios.create({

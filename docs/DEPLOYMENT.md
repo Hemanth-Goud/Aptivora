@@ -72,6 +72,6 @@ In Render, open the service, then **Environment**. Change `CORS_ORIGINS` to your
 | "Could not reach the server" on the live site | `CORS_ORIGINS` does not match the Vercel address exactly, or `VITE_API_URL` is missing `/api`. Redeploy Vercel after changing it |
 | The first visit is slow | The free backend was asleep. Open the site a few minutes before a demo |
 | Render stops with a `JWT_SECRET` message | The value is missing or shorter than 32 characters |
-| Demo questions appear instead of AI | Read the notice on the page. It gives the reason |
+| Demo questions appear, or "Live AI is not available" | Read the notice on the page. It gives the reason |
 
 To reset the demo data on the live site, put the Neon connection string in `backend/.env` on your computer, run `python -m app.database.seed --reset`, then change the file back. This deletes everything in that database.

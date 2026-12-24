@@ -11,6 +11,7 @@ from sqlalchemy import text
 from app.api import (
     admin,
     auth,
+    chat,
     instructor_assessments,
     instructor_courses,
     instructor_questions,
@@ -70,7 +71,7 @@ app.add_middleware(
 
 for module in (
     auth, admin, reports, instructor_courses, instructor_questions, instructor_assessments,
-    student_courses, student, materials,
+    student_courses, student, materials, chat,
 ):
     app.include_router(module.router, prefix="/api")
 
