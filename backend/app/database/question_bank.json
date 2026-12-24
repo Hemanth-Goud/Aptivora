@@ -1,0 +1,1154 @@
+{
+ "Python Loops": {
+  "easy": [
+   {
+    "text": "Which keyword starts a loop that goes through each item in a list?",
+    "correct": "for",
+    "wrong": [
+     "each",
+     "loop",
+     "repeat"
+    ],
+    "explanation": "A for-loop visits every item in a sequence, one at a time."
+   },
+   {
+    "text": "How many times does `for i in range(5)` run its body?",
+    "correct": "5",
+    "wrong": [
+     "4",
+     "6",
+     "1"
+    ],
+    "explanation": "range(5) produces 0, 1, 2, 3 and 4, which is five values."
+   },
+   {
+    "text": "What does the `break` statement do inside a loop?",
+    "correct": "Ends the loop immediately",
+    "wrong": [
+     "Skips only the current item",
+     "Pauses the loop for a second",
+     "Restarts the loop"
+    ],
+    "explanation": "break leaves the loop at once. To skip one item, use continue."
+   },
+   {
+    "text": "When does a while-loop stop?",
+    "correct": "When its condition becomes False",
+    "wrong": [
+     "After exactly ten rounds",
+     "When its condition becomes True",
+     "Only when the program closes"
+    ],
+    "explanation": "A while-loop checks its condition before every round and stops when it is False."
+   }
+  ],
+  "medium": [
+   {
+    "text": "What is printed by `for i in range(2, 8, 2): print(i)`?",
+    "correct": "2 4 6",
+    "wrong": [
+     "2 4 6 8",
+     "2 3 4 5 6 7",
+     "4 6 8"
+    ],
+    "explanation": "range starts at 2, moves in steps of 2, and stops before 8."
+   },
+   {
+    "text": "What does `continue` do inside a loop?",
+    "correct": "Skips to the next round of the loop",
+    "wrong": [
+     "Ends the whole loop",
+     "Ends the whole program",
+     "Repeats the same round again"
+    ],
+    "explanation": "continue skips the rest of the current round and moves on to the next one."
+   },
+   {
+    "text": "What is the value of `total` after `total = 0` and `for n in [1, 2, 3]: total += n`?",
+    "correct": "6",
+    "wrong": [
+     "3",
+     "0",
+     "123"
+    ],
+    "explanation": "The loop adds 1, then 2, then 3, which gives 6."
+   },
+   {
+    "text": "What does `enumerate(names)` give you in each round of a for-loop?",
+    "correct": "The position and the item",
+    "wrong": [
+     "Only the position",
+     "Only the item",
+     "The item and its length"
+    ],
+    "explanation": "enumerate returns pairs, so you can write: for index, name in enumerate(names)."
+   }
+  ],
+  "hard": [
+   {
+    "text": "When does the `else` block of a for-loop run?",
+    "correct": "When the loop finishes without hitting break",
+    "wrong": [
+     "Every time the loop body is skipped",
+     "Only when the list is empty",
+     "Only when break is used"
+    ],
+    "explanation": "A loop's else block runs after a normal finish. break skips it."
+   },
+   {
+    "text": "What is printed by `for i in range(3): print(i, end='')` followed by `print(i)`?",
+    "correct": "0122",
+    "wrong": [
+     "012",
+     "0123",
+     "An error, because i no longer exists"
+    ],
+    "explanation": "The loop prints 012. The variable i still exists after the loop with its last value, 2."
+   },
+   {
+    "text": "How many times does the inner body run in `for i in range(4):` containing `for j in range(i):`?",
+    "correct": "6",
+    "wrong": [
+     "4",
+     "16",
+     "10"
+    ],
+    "explanation": "The inner loop runs 0, 1, 2 and 3 times, which adds up to 6."
+   },
+   {
+    "text": "Why is removing items from a list while looping over it risky?",
+    "correct": "Items shift position, so some are skipped",
+    "wrong": [
+     "Python always raises an error",
+     "The list becomes a tuple",
+     "The loop runs backwards"
+    ],
+    "explanation": "After a removal, later items move left, so the loop steps over one. Loop over a copy instead."
+   }
+  ]
+ },
+ "Python Functions": {
+  "easy": [
+   {
+    "text": "Which keyword defines a function in Python?",
+    "correct": "def",
+    "wrong": [
+     "function",
+     "func",
+     "define"
+    ],
+    "explanation": "A function starts with def, then its name and brackets."
+   },
+   {
+    "text": "What does a function return if it has no return statement?",
+    "correct": "None",
+    "wrong": [
+     "0",
+     "An empty string",
+     "False"
+    ],
+    "explanation": "Python returns None automatically when nothing else is returned."
+   },
+   {
+    "text": "In `def greet(name):`, what is `name` called?",
+    "correct": "A parameter",
+    "wrong": [
+     "A module",
+     "A return value",
+     "A decorator"
+    ],
+    "explanation": "A parameter is the name written in the definition. The value passed in is the argument."
+   },
+   {
+    "text": "How do you call a function named `start` that takes no arguments?",
+    "correct": "start()",
+    "wrong": [
+     "call start",
+     "start[]",
+     "def start()"
+    ],
+    "explanation": "Brackets after the name run the function."
+   }
+  ],
+  "medium": [
+   {
+    "text": "What does `def add(a, b=5): return a + b` return for `add(2)`?",
+    "correct": "7",
+    "wrong": [
+     "2",
+     "5",
+     "An error, because b is missing"
+    ],
+    "explanation": "b uses its default value 5, so the result is 2 + 5."
+   },
+   {
+    "text": "What does `*args` collect inside a function?",
+    "correct": "Extra positional arguments as a tuple",
+    "wrong": [
+     "Extra keyword arguments as a dictionary",
+     "All global variables",
+     "Only numbers"
+    ],
+    "explanation": "*args gathers extra positional values into a tuple. **kwargs gathers named ones into a dictionary."
+   },
+   {
+    "text": "What is a variable created inside a function called?",
+    "correct": "A local variable",
+    "wrong": [
+     "A global variable",
+     "A constant variable",
+     "A public variable"
+    ],
+    "explanation": "Local variables exist only while the function is running."
+   },
+   {
+    "text": "What does `return` do besides giving back a value?",
+    "correct": "Ends the function immediately",
+    "wrong": [
+     "Prints the value",
+     "Restarts the function",
+     "Saves the value to a file"
+    ],
+    "explanation": "Code after a return statement that runs is not reached."
+   }
+  ],
+  "hard": [
+   {
+    "text": "Why is `def add(item, items=[])` a common mistake?",
+    "correct": "The same list is shared between calls",
+    "wrong": [
+     "Lists cannot be default values",
+     "The function always returns None",
+     "Python copies the list on every call"
+    ],
+    "explanation": "Default values are created once, so the list keeps items from earlier calls. Use None instead."
+   },
+   {
+    "text": "What does `list(map(lambda x: x * 2, [1, 2]))` give?",
+    "correct": "[2, 4]",
+    "wrong": [
+     "[1, 2, 1, 2]",
+     "[1, 4]",
+     "(2, 4)"
+    ],
+    "explanation": "map applies the function to each item, and list collects the results."
+   },
+   {
+    "text": "What is a closure?",
+    "correct": "An inner function that remembers variables from its outer function",
+    "wrong": [
+     "A function that closes files",
+     "A function with no parameters",
+     "A loop inside a function"
+    ],
+    "explanation": "The inner function keeps access to the outer variables even after the outer function ends."
+   },
+   {
+    "text": "What must every recursive function have to avoid running forever?",
+    "correct": "A base case that stops it",
+    "wrong": [
+     "A for-loop",
+     "A global counter",
+     "At least two parameters"
+    ],
+    "explanation": "The base case returns without calling the function again."
+   }
+  ]
+ },
+ "Lists and Dictionaries": {
+  "easy": [
+   {
+    "text": "How do you get the first item of a list called `items`?",
+    "correct": "items[0]",
+    "wrong": [
+     "items[1]",
+     "items.first",
+     "items(0)"
+    ],
+    "explanation": "Python positions start at 0."
+   },
+   {
+    "text": "Which method adds one item to the end of a list?",
+    "correct": "append()",
+    "wrong": [
+     "add()",
+     "insert()",
+     "push()"
+    ],
+    "explanation": "append places a new item at the end of the list."
+   },
+   {
+    "text": "What does a dictionary store?",
+    "correct": "Key and value pairs",
+    "wrong": [
+     "Only numbers",
+     "Only sorted text",
+     "Items with no names"
+    ],
+    "explanation": "Each value in a dictionary is found by its key."
+   },
+   {
+    "text": "What does `len([10, 20, 30])` return?",
+    "correct": "3",
+    "wrong": [
+     "2",
+     "60",
+     "30"
+    ],
+    "explanation": "len counts the items, and there are three."
+   }
+  ],
+  "medium": [
+   {
+    "text": "What does `[1, 2, 3, 4][1:3]` return?",
+    "correct": "[2, 3]",
+    "wrong": [
+     "[1, 2, 3]",
+     "[2, 3, 4]",
+     "[1, 2]"
+    ],
+    "explanation": "A slice includes the start position and stops before the end position."
+   },
+   {
+    "text": "What does `d.get('age', 0)` return when 'age' is not in the dictionary?",
+    "correct": "0",
+    "wrong": [
+     "None",
+     "A KeyError",
+     "'age'"
+    ],
+    "explanation": "get returns the second value when the key is missing, instead of raising an error."
+   },
+   {
+    "text": "What does `[n * n for n in range(4)]` produce?",
+    "correct": "[0, 1, 4, 9]",
+    "wrong": [
+     "[1, 4, 9, 16]",
+     "[0, 1, 2, 3]",
+     "[0, 2, 4, 6]"
+    ],
+    "explanation": "It squares 0, 1, 2 and 3."
+   },
+   {
+    "text": "Which of these can be a dictionary key?",
+    "correct": "A tuple of numbers",
+    "wrong": [
+     "A list",
+     "A dictionary",
+     "A set"
+    ],
+    "explanation": "Keys must be hashable. Lists, sets and dictionaries can change, so they cannot be keys."
+   }
+  ],
+  "hard": [
+   {
+    "text": "After `a = [1, 2]`, `b = a` and `b.append(3)`, what is `a`?",
+    "correct": "[1, 2, 3]",
+    "wrong": [
+     "[1, 2]",
+     "[3]",
+     "An error"
+    ],
+    "explanation": "a and b are two names for the same list. Use a.copy() to get a separate one."
+   },
+   {
+    "text": "On average, how does the time to find a dictionary key change as the dictionary grows?",
+    "correct": "It stays about the same",
+    "wrong": [
+     "It doubles with each new key",
+     "It grows in line with the number of keys",
+     "It grows with the square of the number of keys"
+    ],
+    "explanation": "Dictionaries use hashing, so a lookup takes roughly constant time on average."
+   },
+   {
+    "text": "What does `sorted({'b': 1, 'a': 2})` return?",
+    "correct": "['a', 'b']",
+    "wrong": [
+     "[1, 2]",
+     "{'a': 2, 'b': 1}",
+     "[('a', 2), ('b', 1)]"
+    ],
+    "explanation": "Looping over a dictionary gives its keys, so sorted returns the keys in order."
+   },
+   {
+    "text": "What does `[[0] * 2] * 2` create?",
+    "correct": "Two references to the same inner list",
+    "wrong": [
+     "Two independent inner lists",
+     "A list with four separate lists",
+     "An error"
+    ],
+    "explanation": "The inner list is not copied, so changing one row changes both."
+   }
+  ]
+ },
+ "SQL Basics": {
+  "easy": [
+   {
+    "text": "Which SQL command reads data from a table?",
+    "correct": "SELECT",
+    "wrong": [
+     "GET",
+     "READ",
+     "FETCHALL"
+    ],
+    "explanation": "SELECT chooses which columns and rows to return."
+   },
+   {
+    "text": "Which clause filters rows?",
+    "correct": "WHERE",
+    "wrong": [
+     "ORDER BY",
+     "FROM",
+     "LIMIT"
+    ],
+    "explanation": "WHERE keeps only the rows that match its condition."
+   },
+   {
+    "text": "Which command adds a new row to a table?",
+    "correct": "INSERT INTO",
+    "wrong": [
+     "UPDATE",
+     "ADD ROW",
+     "CREATE"
+    ],
+    "explanation": "INSERT INTO table (columns) VALUES (values) adds a row."
+   },
+   {
+    "text": "What does `ORDER BY price DESC` do?",
+    "correct": "Sorts by price from high to low",
+    "wrong": [
+     "Sorts by price from low to high",
+     "Deletes the price column",
+     "Describes the price column"
+    ],
+    "explanation": "DESC means descending, so the largest value comes first."
+   }
+  ],
+  "medium": [
+   {
+    "text": "Which clause groups rows so that you can count each group?",
+    "correct": "GROUP BY",
+    "wrong": [
+     "ORDER BY",
+     "PARTITION",
+     "COLLECT"
+    ],
+    "explanation": "GROUP BY puts rows with the same value together for functions such as COUNT."
+   },
+   {
+    "text": "How do you test for a missing value in SQL?",
+    "correct": "column IS NULL",
+    "wrong": [
+     "column = NULL",
+     "column == ''",
+     "column EQUALS NULL"
+    ],
+    "explanation": "NULL means unknown, so = NULL is never true. Use IS NULL."
+   },
+   {
+    "text": "What does `COUNT(*)` return?",
+    "correct": "The number of rows",
+    "wrong": [
+     "The sum of all values",
+     "The number of columns",
+     "The largest value"
+    ],
+    "explanation": "COUNT(*) counts every row, including rows that contain NULL values."
+   },
+   {
+    "text": "What happens if you run `DELETE FROM users` without WHERE?",
+    "correct": "Every row is deleted",
+    "wrong": [
+     "Nothing is deleted",
+     "Only the first row is deleted",
+     "The table itself is removed"
+    ],
+    "explanation": "Without a filter, DELETE applies to all rows. The empty table remains."
+   }
+  ],
+  "hard": [
+   {
+    "text": "What is the difference between WHERE and HAVING?",
+    "correct": "WHERE filters rows, HAVING filters groups",
+    "wrong": [
+     "WHERE filters groups, HAVING filters rows",
+     "They are identical",
+     "HAVING only works on text"
+    ],
+    "explanation": "WHERE runs before grouping. HAVING runs after it, so it can use COUNT or AVG."
+   },
+   {
+    "text": "Which method best protects against SQL injection?",
+    "correct": "Parameterized queries",
+    "wrong": [
+     "Longer table names",
+     "Hiding error messages",
+     "Using SELECT * only"
+    ],
+    "explanation": "Parameters keep user input separate from the SQL command, so input is never run as code."
+   },
+   {
+    "text": "What does `SELECT AVG(score)` do with rows where score is NULL?",
+    "correct": "Ignores them",
+    "wrong": [
+     "Counts them as 0",
+     "Returns an error",
+     "Counts them as 100"
+    ],
+    "explanation": "Aggregate functions such as AVG skip NULL values."
+   },
+   {
+    "text": "What is the main cost of adding many indexes to a table?",
+    "correct": "Writes become slower and use more storage",
+    "wrong": [
+     "Reads always become slower",
+     "The table can no longer be updated",
+     "Primary keys stop working"
+    ],
+    "explanation": "Each INSERT, UPDATE or DELETE may have to update the indexes too."
+   }
+  ]
+ },
+ "SQL Joins": {
+  "easy": [
+   {
+    "text": "What does a JOIN do?",
+    "correct": "Combines rows from two tables",
+    "wrong": [
+     "Deletes duplicate tables",
+     "Sorts a table",
+     "Creates a backup"
+    ],
+    "explanation": "A JOIN matches related rows, usually through a key."
+   },
+   {
+    "text": "Which join returns only rows that match in both tables?",
+    "correct": "INNER JOIN",
+    "wrong": [
+     "LEFT JOIN",
+     "FULL OUTER JOIN",
+     "CROSS JOIN"
+    ],
+    "explanation": "INNER JOIN drops rows that have no partner in the other table."
+   },
+   {
+    "text": "Which keyword states how two tables are matched?",
+    "correct": "ON",
+    "wrong": [
+     "WITH",
+     "BY",
+     "AT"
+    ],
+    "explanation": "For example: JOIN courses ON courses.id = enrollments.course_id."
+   },
+   {
+    "text": "Which kind of column usually links one table to another?",
+    "correct": "A foreign key",
+    "wrong": [
+     "A text description",
+     "A date column",
+     "A calculated column"
+    ],
+    "explanation": "A foreign key stores the primary key of a row in another table."
+   }
+  ],
+  "medium": [
+   {
+    "text": "What does a LEFT JOIN return for left rows with no match?",
+    "correct": "The left row with NULLs for the right columns",
+    "wrong": [
+     "Nothing",
+     "An error",
+     "The left row repeated twice"
+    ],
+    "explanation": "LEFT JOIN keeps every row from the left table."
+   },
+   {
+    "text": "How do you find students with no enrollments?",
+    "correct": "LEFT JOIN enrollments and keep rows where its id IS NULL",
+    "wrong": [
+     "INNER JOIN enrollments and count the rows",
+     "CROSS JOIN enrollments",
+     "Sort students by name"
+    ],
+    "explanation": "Unmatched rows have NULL in the right table's columns."
+   },
+   {
+    "text": "Table A has 3 rows and B has 4. How many rows does a CROSS JOIN return?",
+    "correct": "12",
+    "wrong": [
+     "7",
+     "4",
+     "3"
+    ],
+    "explanation": "A CROSS JOIN pairs every row in A with every row in B."
+   },
+   {
+    "text": "What is a self join?",
+    "correct": "A table joined to itself",
+    "wrong": [
+     "A join with no tables",
+     "A join that runs automatically",
+     "A join between two databases"
+    ],
+    "explanation": "It is useful for relations inside one table, such as employees and their managers."
+   }
+  ],
+  "hard": [
+   {
+    "text": "A student has 2 enrollments and 3 payments. Joining students to both tables gives how many rows for that student?",
+    "correct": "6",
+    "wrong": [
+     "5",
+     "3",
+     "2"
+    ],
+    "explanation": "Each enrollment pairs with each payment, 2 x 3. This often causes wrong totals."
+   },
+   {
+    "text": "A LEFT JOIN is followed by `WHERE right_table.status = 'active'`. What is the effect?",
+    "correct": "Unmatched left rows are removed",
+    "wrong": [
+     "All left rows are still kept",
+     "The query fails",
+     "It becomes a CROSS JOIN"
+    ],
+    "explanation": "NULL = 'active' is not true, so those rows are filtered out. Put the condition in ON to keep them."
+   },
+   {
+    "text": "Which join keeps unmatched rows from both tables?",
+    "correct": "FULL OUTER JOIN",
+    "wrong": [
+     "INNER JOIN",
+     "LEFT JOIN",
+     "SELF JOIN"
+    ],
+    "explanation": "It combines the behaviour of a left join and a right join."
+   },
+   {
+    "text": "Which change usually speeds up a slow join on a large table?",
+    "correct": "Adding an index on the join column",
+    "wrong": [
+     "Selecting every column",
+     "Removing the primary key",
+     "Adding ORDER BY"
+    ],
+    "explanation": "An index lets the database find matching rows without reading the whole table."
+   }
+  ]
+ },
+ "Database Normalization": {
+  "easy": [
+   {
+    "text": "What is the main goal of normalization?",
+    "correct": "To reduce repeated data",
+    "wrong": [
+     "To make tables larger",
+     "To encrypt data",
+     "To remove all relationships"
+    ],
+    "explanation": "Storing each fact once prevents conflicting copies."
+   },
+   {
+    "text": "What uniquely identifies each row in a table?",
+    "correct": "The primary key",
+    "wrong": [
+     "The first column always",
+     "The table name",
+     "The longest value"
+    ],
+    "explanation": "A primary key is unique and never NULL."
+   },
+   {
+    "text": "What does first normal form (1NF) require?",
+    "correct": "Each cell holds a single value",
+    "wrong": [
+     "Every table has two columns",
+     "All values are numbers",
+     "No table has a key"
+    ],
+    "explanation": "A cell such as 'Maths, Physics' breaks 1NF because it holds a list."
+   },
+   {
+    "text": "What is a composite key?",
+    "correct": "A key made of two or more columns",
+    "wrong": [
+     "A key made of text only",
+     "A hidden key",
+     "A key used by two databases"
+    ],
+    "explanation": "For example, student_id and course_id together identify an enrollment."
+   }
+  ],
+  "medium": [
+   {
+    "text": "What does second normal form (2NF) remove?",
+    "correct": "Dependence on only part of a composite key",
+    "wrong": [
+     "All foreign keys",
+     "All NULL values",
+     "Duplicate tables"
+    ],
+    "explanation": "Every non-key column must depend on the whole key."
+   },
+   {
+    "text": "What does third normal form (3NF) remove?",
+    "correct": "Non-key columns that depend on other non-key columns",
+    "wrong": [
+     "All primary keys",
+     "Every table with fewer than three columns",
+     "All text columns"
+    ],
+    "explanation": "For example, city should not depend on postcode inside a student table."
+   },
+   {
+    "text": "How is a many-to-many relationship usually stored?",
+    "correct": "With a linking table",
+    "wrong": [
+     "With one very wide table",
+     "With a comma-separated column",
+     "It cannot be stored"
+    ],
+    "explanation": "An enrollments table links students and courses."
+   },
+   {
+    "text": "A course name is stored in 500 enrollment rows, and only some get renamed. What is this problem called?",
+    "correct": "An update anomaly",
+    "wrong": [
+     "A deadlock",
+     "A syntax error",
+     "A cross join"
+    ],
+    "explanation": "Repeated data can disagree after a partial update. Normalization prevents this."
+   }
+  ],
+  "hard": [
+   {
+    "text": "In R(student, course, teacher), each teacher teaches one course and the key is (student, course). Which form is broken?",
+    "correct": "BCNF",
+    "wrong": [
+     "1NF",
+     "2NF",
+     "None of them"
+    ],
+    "explanation": "teacher determines course, but teacher is not a candidate key, so BCNF is broken."
+   },
+   {
+    "text": "Why might a team denormalize a table on purpose?",
+    "correct": "To make frequent reads faster",
+    "wrong": [
+     "To save storage space",
+     "To remove the need for backups",
+     "To satisfy third normal form"
+    ],
+    "explanation": "Copying some data avoids joins, at the cost of keeping copies in step."
+   },
+   {
+    "text": "Which functional dependency breaks 3NF if `id` is the only key?",
+    "correct": "department_id determines department_name",
+    "wrong": [
+     "id determines name",
+     "id determines department_id",
+     "id determines email"
+    ],
+    "explanation": "department_name depends on a non-key column, so it belongs in a departments table."
+   },
+   {
+    "text": "Deleting the last student in a course also deletes the only record of the course. What is this?",
+    "correct": "A deletion anomaly",
+    "wrong": [
+     "An insertion anomaly",
+     "A foreign key",
+     "A transaction"
+    ],
+    "explanation": "Separate tables for courses and enrollments prevent the loss."
+   }
+  ]
+ },
+ "HTML and CSS": {
+  "easy": [
+   {
+    "text": "Which HTML tag creates a link?",
+    "correct": "<a>",
+    "wrong": [
+     "<link>",
+     "<href>",
+     "<url>"
+    ],
+    "explanation": "The a tag makes a link, and its href attribute holds the address."
+   },
+   {
+    "text": "What does CSS control?",
+    "correct": "How a page looks",
+    "wrong": [
+     "Where data is stored",
+     "How a server starts",
+     "Which database is used"
+    ],
+    "explanation": "CSS sets colours, spacing, fonts and layout."
+   },
+   {
+    "text": "Which tag is meant for the most important heading?",
+    "correct": "<h1>",
+    "wrong": [
+     "<h6>",
+     "<head>",
+     "<big>"
+    ],
+    "explanation": "Headings go from h1, the most important, to h6."
+   },
+   {
+    "text": "Which attribute describes an image for people who cannot see it?",
+    "correct": "alt",
+    "wrong": [
+     "title-text",
+     "src",
+     "caption"
+    ],
+    "explanation": "Screen readers read the alt text aloud."
+   }
+  ],
+  "medium": [
+   {
+    "text": "In the CSS box model, which space is between the content and the border?",
+    "correct": "Padding",
+    "wrong": [
+     "Margin",
+     "Outline",
+     "Gap"
+    ],
+    "explanation": "Padding is inside the border, and margin is outside it."
+   },
+   {
+    "text": "Which selector picks elements with class=\"card\"?",
+    "correct": ".card",
+    "wrong": [
+     "#card",
+     "card",
+     "*card"
+    ],
+    "explanation": "A dot selects a class, and a hash selects an id."
+   },
+   {
+    "text": "Which CSS feature applies styles only on small screens?",
+    "correct": "A media query",
+    "wrong": [
+     "A pseudo-class",
+     "An inline style",
+     "A comment"
+    ],
+    "explanation": "For example: @media (max-width: 640px) { ... }"
+   },
+   {
+    "text": "What does `display: flex` do to an element?",
+    "correct": "Lays out its children in a row or column",
+    "wrong": [
+     "Hides the element",
+     "Makes its text bold",
+     "Fixes it to the top of the screen"
+    ],
+    "explanation": "Flexbox arranges the direct children along one direction."
+   }
+  ],
+  "hard": [
+   {
+    "text": "Which selector has the highest specificity?",
+    "correct": "#menu",
+    "wrong": [
+     "nav .item",
+     "ul li a",
+     ".menu .item"
+    ],
+    "explanation": "An id selector outranks any number of classes or tags."
+   },
+   {
+    "text": "What is `position: absolute` measured from?",
+    "correct": "The nearest positioned ancestor",
+    "wrong": [
+     "Always the browser window",
+     "The previous element",
+     "The end of the page"
+    ],
+    "explanation": "It uses the closest ancestor whose position is not static."
+   },
+   {
+    "text": "With `box-sizing: border-box`, `width: 200px` and `padding: 20px`, how wide is the box in total?",
+    "correct": "200px",
+    "wrong": [
+     "240px",
+     "220px",
+     "160px"
+    ],
+    "explanation": "border-box includes padding and border in the width."
+   },
+   {
+    "text": "Why use <button> instead of a clickable <div>?",
+    "correct": "It works with keyboards and screen readers by default",
+    "wrong": [
+     "It loads faster from the server",
+     "It cannot be styled",
+     "It is the only element that accepts clicks"
+    ],
+    "explanation": "A button can be focused and pressed by keyboard with no extra code."
+   }
+  ]
+ },
+ "JavaScript Basics": {
+  "easy": [
+   {
+    "text": "Which keyword declares a variable that cannot be reassigned?",
+    "correct": "const",
+    "wrong": [
+     "let",
+     "var",
+     "static"
+    ],
+    "explanation": "const blocks reassignment. let allows it."
+   },
+   {
+    "text": "What does `===` check?",
+    "correct": "That value and type are both equal",
+    "wrong": [
+     "Only that values look similar",
+     "That a variable exists",
+     "It assigns a value"
+    ],
+    "explanation": "Strict equality does not convert types, so 1 === '1' is false."
+   },
+   {
+    "text": "Which method adds an item to the end of an array?",
+    "correct": "push()",
+    "wrong": [
+     "append()",
+     "add()",
+     "last()"
+    ],
+    "explanation": "push adds to the end and returns the new length."
+   },
+   {
+    "text": "What does `console.log()` do?",
+    "correct": "Prints a message in the developer console",
+    "wrong": [
+     "Saves a file",
+     "Shows a pop-up window",
+     "Logs the user in"
+    ],
+    "explanation": "It is a common tool for checking values while debugging."
+   }
+  ],
+  "medium": [
+   {
+    "text": "What does `[1, 2, 3].map(n => n * 2)` return?",
+    "correct": "[2, 4, 6]",
+    "wrong": [
+     "[1, 2, 3, 2]",
+     "12",
+     "[1, 4, 9]"
+    ],
+    "explanation": "map builds a new array by applying the function to every item."
+   },
+   {
+    "text": "What does `typeof []` return?",
+    "correct": "'object'",
+    "wrong": [
+     "'array'",
+     "'list'",
+     "'undefined'"
+    ],
+    "explanation": "Arrays are objects in JavaScript. Use Array.isArray to check for one."
+   },
+   {
+    "text": "What does `await` do?",
+    "correct": "Waits for a promise to finish inside an async function",
+    "wrong": [
+     "Stops the whole browser",
+     "Repeats a function",
+     "Makes code run in a new tab"
+    ],
+    "explanation": "await pauses only the async function, so the page stays responsive."
+   },
+   {
+    "text": "Which values are falsy?",
+    "correct": "0, '' and null",
+    "wrong": [
+     "'0', [] and {}",
+     "1, true and 'no'",
+     "Only false"
+    ],
+    "explanation": "Empty arrays, empty objects and the text '0' are all truthy."
+   }
+  ],
+  "hard": [
+   {
+    "text": "What does `0.1 + 0.2 === 0.3` evaluate to?",
+    "correct": "false",
+    "wrong": [
+     "true",
+     "undefined",
+     "It throws an error"
+    ],
+    "explanation": "Decimal fractions are stored approximately, so the sum is 0.30000000000000004."
+   },
+   {
+    "text": "In which order do `console.log('A')`, `setTimeout(() => console.log('B'), 0)` and `console.log('C')` print?",
+    "correct": "A C B",
+    "wrong": [
+     "A B C",
+     "B A C",
+     "C B A"
+    ],
+    "explanation": "The timer callback waits until the current code has finished."
+   },
+   {
+    "text": "What does the spread in `{...user, name: 'Asha'}` create?",
+    "correct": "A new object with name replaced",
+    "wrong": [
+     "A changed version of the original user",
+     "An array of names",
+     "A deep copy of every nested object"
+    ],
+    "explanation": "The original is not changed. Nested objects are still shared."
+   },
+   {
+    "text": "Why does `for (var i = 0; i < 3; i++) setTimeout(() => console.log(i))` print 3 three times?",
+    "correct": "All callbacks share one variable i",
+    "wrong": [
+     "setTimeout always prints the maximum",
+     "var makes i a constant",
+     "The loop runs only once"
+    ],
+    "explanation": "var has function scope. Using let gives each round its own i."
+   }
+  ]
+ },
+ "HTTP and APIs": {
+  "easy": [
+   {
+    "text": "Which HTTP method is normally used to read data?",
+    "correct": "GET",
+    "wrong": [
+     "POST",
+     "DELETE",
+     "PATCH"
+    ],
+    "explanation": "GET asks for data and should not change anything."
+   },
+   {
+    "text": "What does status code 404 mean?",
+    "correct": "Not found",
+    "wrong": [
+     "Success",
+     "Server crashed",
+     "Not logged in"
+    ],
+    "explanation": "The server could not find what was requested."
+   },
+   {
+    "text": "Which data format do most web APIs send?",
+    "correct": "JSON",
+    "wrong": [
+     "PNG",
+     "CSS",
+     "DOCX"
+    ],
+    "explanation": "JSON is a light text format that most languages can read."
+   },
+   {
+    "text": "What does API stand for?",
+    "correct": "Application Programming Interface",
+    "wrong": [
+     "Advanced Page Internet",
+     "Automatic Program Installer",
+     "Application Page Index"
+    ],
+    "explanation": "An API is an agreed way for programs to talk to each other."
+   }
+  ],
+  "medium": [
+   {
+    "text": "What is the difference between 401 and 403?",
+    "correct": "401 means not logged in, 403 means not allowed",
+    "wrong": [
+     "401 means not allowed, 403 means not found",
+     "They mean the same",
+     "401 is a server error, 403 is a success"
+    ],
+    "explanation": "401 asks who you are. 403 knows who you are and refuses."
+   },
+   {
+    "text": "Which header usually carries a login token?",
+    "correct": "Authorization",
+    "wrong": [
+     "Content-Length",
+     "Accept-Language",
+     "Host"
+    ],
+    "explanation": "It is commonly sent as: Authorization: Bearer <token>."
+   },
+   {
+    "text": "Which status code fits best after creating a record?",
+    "correct": "201",
+    "wrong": [
+     "204",
+     "301",
+     "500"
+    ],
+    "explanation": "201 means Created."
+   },
+   {
+    "text": "What does CORS control?",
+    "correct": "Which websites may call an API from a browser",
+    "wrong": [
+     "How fast an API replies",
+     "The colours of a page",
+     "How passwords are stored"
+    ],
+    "explanation": "Browsers block cross-site calls unless the API allows that origin."
+   }
+  ],
+  "hard": [
+   {
+    "text": "Which method is idempotent, meaning repeating it has the same effect as doing it once?",
+    "correct": "PUT",
+    "wrong": [
+     "POST",
+     "Neither PUT nor DELETE",
+     "All methods"
+    ],
+    "explanation": "PUT replaces a record with the same data each time. POST may create a new one each time."
+   },
+   {
+    "text": "What protects the contents of a JWT from being changed?",
+    "correct": "Its signature",
+    "wrong": [
+     "Its length",
+     "Its expiry time",
+     "Base64 encoding"
+    ],
+    "explanation": "The server checks the signature with a secret. The contents can still be read by anyone."
+   },
+   {
+    "text": "Which status code tells a client it has sent too many requests?",
+    "correct": "429",
+    "wrong": [
+     "400",
+     "418",
+     "503"
+    ],
+    "explanation": "429 Too Many Requests is used for rate limiting."
+   },
+   {
+    "text": "Why should an API never trust a score calculated in the browser?",
+    "correct": "Users can change anything the browser sends",
+    "wrong": [
+     "Browsers cannot add numbers",
+     "JSON cannot store numbers",
+     "Scores are always private"
+    ],
+    "explanation": "Anyone can edit a request, so the server must calculate important values."
+   }
+  ]
+ }
+}
