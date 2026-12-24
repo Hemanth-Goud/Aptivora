@@ -14,10 +14,11 @@
 | 7:30 | Submit with some wrong answers | The server calculated this score. Show topic scores, explanations and a recommendation. |
 | 8:30 | Neha: Assessments, "Functions Checkpoint", **Release results** | Until now, students could not see these scores. The API returned 403. |
 | 9:15 | Neha: Results and reports | Search, filter and export the CSV file. |
-| 9:45 | Editor: `models/assessment.py`, class `AssessmentAttempt` | `expires_at` drives the timer. The unique rule allows one attempt per student. |
+| 9:45 | `docs/DATABASE.md`, then editor: `models/assessment.py`, class `AssessmentAttempt` | Show how users, courses, questions, attempts and results are linked. `expires_at` drives the timer. The unique rule allows one attempt per student. |
 | 10:45 | Editor: `services/attempt_service.py`, `submit_attempt()` and `grade_attempt()` | Lock the row, check the status, check the time, mark the answers, save the result, add recommendations below 50%. |
 | 12:00 | Editor: `services/ai_service.py` | Ask Gemini for JSON, validate each question, and fall back honestly when it fails. |
-| 13:00 | Editor: `api/deps.py`, `require_role()`. In the student tab, type `/admin` in the address | The page redirects, and the backend also refuses the request. |
+| 12:40 | Editor: `frontend/src/pages/student/Exam.jsx`, function `choose()` | The frontend: React shows the question, and Axios saves each answer to the API at once. |
+| 13:10 | Editor: `api/deps.py`, `require_role()`. In the student tab, type `/admin` in the address | The page redirects, and the backend also refuses the request. |
 | 13:45 | Terminal: `pytest` | The tests cover the business rules, including eight submissions at the same moment. |
 | 14:15 | README limitations and AI declaration | State the limitations and how you used AI. Thank the evaluators. |
 

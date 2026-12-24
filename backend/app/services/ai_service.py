@@ -52,6 +52,14 @@ PLAN_SCHEMA = {
 }
 
 
+DIFFICULTY_GUIDE = {
+    "easy": "Ask about one basic fact or definition.",
+    "medium": "Ask the student to apply an idea to a small example.",
+    "hard": "Give a short situation or piece of code and ask for its result, its mistake or the best solution. "
+    "It must need two or more steps of thinking, but the wording must stay clear.",
+}
+
+
 class AIUnavailable(Exception):
     """Gemini could not give a usable answer. The message is safe to show to users."""
 
@@ -126,6 +134,7 @@ def _question_prompt(
     prompt = (
         f"You write exam questions for the course '{course}'.\n"
         f"Write {count} different {difficulty} multiple-choice questions about '{topic}'.\n"
+        f"{DIFFICULTY_GUIDE[difficulty]}\n"
         "Each question needs exactly four different options, exactly one correct option, and a short "
         "explanation of why it is correct. Place the correct option at varied positions. "
         "Use clear, simple English. Do not use 'all of the above' or 'none of the above'.\n"

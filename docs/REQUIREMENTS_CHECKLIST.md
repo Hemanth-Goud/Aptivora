@@ -9,7 +9,7 @@
 | User authentication and role-based access | Done | `backend/app/api/auth.py`, `backend/app/api/deps.py`, `frontend/src/App.jsx` |
 | Course management | Done | `backend/app/api/admin.py`, `frontend/src/pages/admin/Courses.jsx` |
 | Learning material management | Done | `backend/app/api/instructor_courses.py`, `backend/app/services/file_service.py` |
-| AI questions from a topic, difficulty or learning material | Done in code. **Needs you:** a Gemini key, then one live check | `backend/app/services/ai_service.py` |
+| AI questions from a topic, difficulty or learning material | Done. Checked with live Gemini on 24 December 2026: topic, three difficulty levels, a note and an uploaded Word file | `backend/app/services/ai_service.py` |
 | Instructor review, editing and approval | Done | `backend/app/api/instructor_questions.py`, `frontend/src/components/QuestionReview.jsx` |
 | MCQ assessments with duration and passing marks | Done | `backend/app/services/assessment_service.py`, `frontend/src/pages/student/Exam.jsx` |
 | Automatic grading and results | Done | `grade_attempt()` in `backend/app/services/attempt_service.py` |
@@ -37,7 +37,7 @@
 | Frontend | Done | React |
 | Backend | Done | Python with FastAPI |
 | Database | Done | PostgreSQL |
-| AI integration | Done in code. **Needs you:** a Gemini key | Google Gemini API |
+| AI integration | Done. **Needs you:** add the key in the hosting settings | Google Gemini API |
 | Version control | **Needs you** | GitHub repository |
 | Responsive web design | Done | Every page checked at 1440 px and 390 px wide |
 | Hosting | **Needs you** | Vercel, Render and Neon, prepared in `docs/DEPLOYMENT.md` |
