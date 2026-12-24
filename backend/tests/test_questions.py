@@ -87,6 +87,15 @@ def test_material_text_is_sent_to_the_ai(monkeypatch, instructor, topic):
     assert "Loops repeat work." in calls[0][1]["json"]["contents"][0]["parts"][0]["text"]
 
 
+def test_the_ai_is_told_which_questions_already_exist(monkeypatch, instructor, topic):
+    calls = fake_gemini(monkeypatch, json.dumps({"questions": [GOOD]}))
+    generate(instructor, topic)
+    generate(instructor, topic)
+    prompts = [request["json"]["contents"][0]["parts"][0]["text"] for _, request in calls]
+    assert GOOD["text"] not in prompts[0]
+    assert GOOD["text"] in prompts[1]
+
+
 def test_edit_and_approve_workflow(instructor, topic):
     question = generate(instructor, topic, count=1).json()["questions"][0]
     approve = {"question_ids": [question["id"]], "status": "approved"}

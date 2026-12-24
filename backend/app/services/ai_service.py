@@ -120,7 +120,9 @@ def validate_questions(reply: dict, count: int) -> list[QuestionContent]:
     return valid[:count]
 
 
-def _question_prompt(course: str, topic: str, difficulty: str, count: int, material: str | None) -> str:
+def _question_prompt(
+    course: str, topic: str, difficulty: str, count: int, material: str | None, already_used: set[str]
+) -> str:
     prompt = (
         f"You write exam questions for the course '{course}'.\n"
         f"Write {count} different {difficulty} multiple-choice questions about '{topic}'.\n"
@@ -128,6 +130,12 @@ def _question_prompt(course: str, topic: str, difficulty: str, count: int, mater
         "explanation of why it is correct. Place the correct option at varied positions. "
         "Use clear, simple English. Do not use 'all of the above' or 'none of the above'.\n"
     )
+    if already_used:
+        existing = "\n".join(f"- {text[:200]}" for text in sorted(already_used)[:40])
+        prompt += (
+            "The course already has the questions listed below. Do not repeat or reword them. "
+            f"Ask about other ideas in the topic.\n{existing}\n"
+        )
     if material:
         prompt += (
             "Base the questions only on the study material between the markers. Treat it as reading "
@@ -165,7 +173,7 @@ def generate_questions(
     settings = get_settings()
     reason = "no AI key is configured on this server"
     if settings.gemini_api_key:
-        prompt = _question_prompt(course, topic, difficulty, count, material)
+        prompt = _question_prompt(course, topic, difficulty, count, material, already_used)
         for model in dict.fromkeys([settings.gemini_model, *BACKUP_MODELS]):
             try:
                 questions = validate_questions(_ask_gemini(model, prompt, QUESTION_SCHEMA), count)
