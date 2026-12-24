@@ -12,7 +12,7 @@ def recommendation_message(topic: Topic, percentage: float) -> str:
     advice = topic.revision_advice.strip() or (
         f"Go through the {topic.name} materials again, then retry the questions you missed."
     )
-    return f"You scored {percentage:g}% in {topic.name}. {advice}"
+    return f"You scored {round(percentage, 1):g}% in {topic.name}. {advice}"
 
 
 def list_recommendations(db: Session, *filters) -> list[dict]:

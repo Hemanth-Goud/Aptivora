@@ -15,7 +15,6 @@ class Settings(BaseSettings):
     jwt_secret: str = ""
     access_token_minutes: int = 480
     cors_origins: str = "http://localhost:5173"
-    environment: str = "development"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.8-flash"
     protect_demo_accounts: bool = True

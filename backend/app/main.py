@@ -37,6 +37,9 @@ def show_validation_errors(request: Request, error: RequestValidationError):
     messages = []
     for item in error.errors():
         field = str(item["loc"][-1]).replace("_", " ").capitalize()
+        if item["loc"][-1] == "email" and item["type"] == "value_error":
+            messages.append("Please enter a valid email address")
+            continue
         messages.append(f"{field}: {item['msg'].removeprefix('Value error, ')}")
     return JSONResponse(status_code=422, content={"detail": ". ".join(messages)})
 

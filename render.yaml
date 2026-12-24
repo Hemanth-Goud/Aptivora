@@ -1,0 +1,26 @@
+# Render reads this file when you choose New > Blueprint. It creates the backend only.
+services:
+  - type: web
+    name: aptivora-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL # paste the Neon connection string
+        sync: false
+      - key: CORS_ORIGINS # paste the Vercel address, for example https://aptivora.vercel.app
+        sync: false
+      - key: GEMINI_API_KEY # paste the Google AI Studio key
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: PROTECT_DEMO_ACCOUNTS
+        value: "true"

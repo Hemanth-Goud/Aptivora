@@ -9,7 +9,13 @@ from app.core.config import get_settings
 
 # pool_pre_ping checks a connection before using it. Free databases such as Neon
 # go to sleep when idle, which silently closes old connections.
-engine = create_engine(get_settings().sqlalchemy_url, pool_pre_ping=True, pool_recycle=280)
+# prepare_threshold=None keeps psycopg compatible with hosted connection poolers.
+engine = create_engine(
+    get_settings().sqlalchemy_url,
+    pool_pre_ping=True,
+    pool_recycle=280,
+    connect_args={"prepare_threshold": None},
+)
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 
 
