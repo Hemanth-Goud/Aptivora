@@ -97,7 +97,9 @@ aptivora/
 
 ## Run it on your computer
 
-You need [Python 3.12 or newer](https://www.python.org/downloads/), [Node.js 22 or newer](https://nodejs.org/) and [PostgreSQL 14 or newer](https://www.postgresql.org/download/).
+**Quick start.** You need only Python. Double-click `start-aptivora.bat` on Windows, or run `python run_local.py`. It creates its own small PostgreSQL database with demo data, serves the built website and opens it in your browser. The first start downloads packages and takes a few minutes. If `frontend/dist` does not exist yet, build it once with `cd frontend`, `npm install` and `npm run build`. Its files stay in `.local/`.
+
+**Developer setup.** You need [Python 3.12 or newer](https://www.python.org/downloads/), [Node.js 22 or newer](https://nodejs.org/) and [PostgreSQL 14 or newer](https://www.postgresql.org/download/).
 
 ### 1. Database
 

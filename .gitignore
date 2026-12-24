@@ -19,3 +19,6 @@ dist/
 .vscode/
 .idea/
 .DS_Store
+
+# Files made by run_local.py
+.local/
