@@ -52,6 +52,8 @@ def prepare_settings():
 
 def is_aptivora(port: int) -> bool:
     try:
+        # Windows takes about 2 seconds to refuse a closed port, so check quickly first.
+        socket.create_connection(("127.0.0.1", port), timeout=0.3).close()
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=3) as reply:
             return b"ai_mode" in reply.read()
     except OSError:
@@ -62,6 +64,7 @@ def choose_port() -> int:
     """Use 8000, or the next free port when another program has it."""
     for port in range(8000, 8020):
         with socket.socket() as probe:
+            probe.settimeout(0.3)
             if probe.connect_ex(("127.0.0.1", port)) != 0:
                 return port
     raise SystemExit("Ports 8000 to 8019 are all busy. Close some programs and try again.")
