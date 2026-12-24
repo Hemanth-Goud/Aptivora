@@ -1,7 +1,7 @@
 """The most important business rules: timer, duplicates, hidden answers and grading."""
 
 from concurrent.futures import ThreadPoolExecutor
-from datetime import timedelta
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
@@ -130,7 +130,9 @@ def test_refresh_keeps_the_same_timer(instructor, student, world):
     first = start(student, assessment_id).json()
     refreshed = student.get(f"/student/attempts/{first['attempt_id']}").json()
     restarted = start(student, assessment_id).json()
-    assert first["expires_at"] == refreshed["expires_at"] == restarted["expires_at"]
+    # Compare moments, not text: the database may answer in the computer's own time zone.
+    deadlines = {datetime.fromisoformat(reply["expires_at"]) for reply in (first, refreshed, restarted)}
+    assert len(deadlines) == 1
     assert restarted["attempt_id"] == first["attempt_id"]
 
 
