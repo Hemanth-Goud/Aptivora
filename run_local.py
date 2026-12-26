@@ -103,19 +103,22 @@ def run():
     subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True)
     subprocess.run([sys.executable, "-m", "app.database.seed"], check=True)
 
+    from app.core.config import get_settings
     from app.main import app
 
     add_website(app)
     port = choose_port()
     address = f"http://localhost:{port}"
-    print(f"\nAptivora is running at {address}\nKeep this window open. Press Ctrl+C to stop.\n", flush=True)
+    if not get_settings().gemini_api_key:
+        print(f"\nNOTE: this copy has no AI key, so live AI is off.\nAdd GEMINI_API_KEY to {BACKEND / '.env'}")
+    print(f"\nAptivora is running at {address}\nFolder: {ROOT}\nKeep this window open. Press Ctrl+C to stop.\n", flush=True)
     if "--no-browser" not in sys.argv:
         threading.Timer(2, webbrowser.open, [address]).start()
     uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
 
 
 def main():
-    if sys.version_info < (3, 11):
+    if sys.version_info < (3, 12):
         raise SystemExit("Please install Python 3.12 or newer from https://www.python.org/downloads/")
     if not (WEBSITE / "index.html").exists():
         raise SystemExit("The website is not built yet. Run: cd frontend, npm install, npm run build")

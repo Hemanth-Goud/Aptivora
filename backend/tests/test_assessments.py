@@ -316,6 +316,8 @@ def test_result_search_and_csv_export(instructor, world, admin, make_user):
     assert instructor.get("/reports/results", params={"passed": True}).json() == []
     export = admin.get("/reports/results/export")
     assert "'=HYPERLINK(1)" in export.text
+    submitted = datetime.strptime(export.text.strip().rsplit(",", 1)[1], "%Y-%m-%d %H:%M")
+    assert abs(utc_now().replace(tzinfo=None) - submitted) < timedelta(minutes=2)  # the column is in UTC
 
 
 def test_reports_respect_ownership(instructor, student, world, make_user):

@@ -46,7 +46,7 @@
 
 | Requirement | Status |
 |---|---|
-| Full name and roll number | **Needs you:** fill in the top of `README.md` |
+| Full name and roll number | Done: at the top of `README.md` |
 | Public GitHub repository | **Needs you:** private while building, public when submitting |
 | README with installation and execution steps | Done |
 | Deployed URL that works without an evaluator's API key | **Needs you:** follow `docs/DEPLOYMENT.md` |

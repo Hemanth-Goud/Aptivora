@@ -6,8 +6,8 @@ Aptivora helps instructors run courses, create assessments with AI-written quest
 
 | | |
 |---|---|
-| Submitted by | _your full name_ |
-| Roll number | _your roll number_ |
+| Submitted by | KOLA HEMANTH GOUD |
+| Roll number | 2311CS010341 |
 | Live application | _add the Vercel address after deploying_ |
 | API documentation | _add the Render address after deploying_ + `/docs` |
 | Demonstration video | _add the video link_ |
@@ -220,6 +220,7 @@ The frontend goes to Vercel, the backend to Render and the database to Neon. All
 
 ## AI usage declaration
 
-- **During development:** the source code, tests, documentation, demo content and the pre-written demo questions were produced with **Claude (Anthropic)**, an AI coding assistant, following my written specification and the assignment document. _Add here, in your own words, what you reviewed, changed and tested yourself._
+- **During development:** the source code, tests, documentation, demo content and the pre-written demo questions were produced with **Claude (Anthropic)**, an AI coding assistant, following my written specification and the assignment document.
 - **Inside the application:** Google Gemini generates questions, optional study plans and the AI assistant's answers when an API key is configured. Scores, statistics and the below-50% rule are ordinary code and do not use AI.
+- **Demo video:** the video is a recording of the real app on my own laptop. A script written with AI moved the mouse and typed the text. The AI answers in it are live answers from Gemini.
 - **Seeded questions** in the demo database come from the pre-written bank and are labelled "Demo question, not live AI".

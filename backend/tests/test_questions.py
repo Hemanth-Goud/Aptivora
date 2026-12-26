@@ -80,7 +80,8 @@ def test_ai_failures_fall_back_honestly(monkeypatch, instructor, topic, reply, s
     data = generate(instructor, topic, allow_demo=True).json()
     assert data["source"] == "demo_bank"
     assert "not AI output" in data["notice"]
-    assert len(calls) == 2  # the main model, then the backup model
+    # The main model and two backups. The main model gets a second chance, unless its quota is used up.
+    assert len(calls) == (3 if status == 429 else 4)
 
 
 def test_material_text_is_sent_to_the_ai(monkeypatch, instructor, topic):

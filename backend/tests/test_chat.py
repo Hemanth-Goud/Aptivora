@@ -60,7 +60,27 @@ def test_a_failure_is_reported_and_never_replaced_by_a_stored_answer(gemini, stu
     reply = ask(student, "What is a loop?")
     assert reply.status_code == 503
     assert "quota" in reply.json()["detail"]
-    assert len(gemini["calls"]) == 2  # the main model, then the backup model
+    assert len(gemini["calls"]) == 3  # the main model, then two backups
+
+
+def test_a_backup_model_answers_when_the_main_one_is_busy(gemini, monkeypatch, student):
+    works = ai_service.httpx.post
+
+    def main_is_busy(url, **kwargs):
+        return httpx.Response(503, json={}) if get_settings().gemini_model in url else works(url, **kwargs)
+
+    monkeypatch.setattr(ai_service.httpx, "post", main_is_busy)
+    reply = ask(student, "What is a loop?")
+    assert reply.status_code == 200
+    assert reply.json()["model"] == "gemini-3.1-flash-lite"
+
+
+def test_a_slow_ai_does_not_keep_people_waiting_forever(gemini, monkeypatch, student):
+    gemini["status"] = 503
+    clock = iter(range(0, 1000, 31))  # every attempt takes 31 seconds
+    monkeypatch.setattr(ai_service, "monotonic", lambda: next(clock))
+    assert ask(student, "What is a loop?").status_code == 503
+    assert len(gemini["calls"]) == 1
 
 
 def test_without_a_key_the_assistant_says_so(student):

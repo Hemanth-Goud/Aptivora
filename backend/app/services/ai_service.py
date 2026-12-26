@@ -7,8 +7,10 @@ If there is no key, or Gemini fails, use pre-written demo questions and SAY SO.
 import json
 import logging
 import random
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from time import monotonic
 
 import httpx
 from fastapi import HTTPException
@@ -21,7 +23,9 @@ logger = logging.getLogger("aptivora")
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 # Tried in this order after GEMINI_MODEL when it is busy or out of quota.
-BACKUP_MODELS = ("gemini-3.5-flash-lite", "gemini-3.8-flash")
+BACKUP_MODELS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.6-flash")
+# Stop trying after this many seconds. The browser itself waits for 100 seconds.
+MAX_SECONDS = 60
 QUESTION_BANK = json.loads(
     (Path(__file__).parent.parent / "database" / "question_bank.json").read_text(encoding="utf-8")
 )
@@ -64,6 +68,10 @@ DIFFICULTY_GUIDE = {
 class AIUnavailable(Exception):
     """Gemini could not give a usable answer. The message is safe to show to users."""
 
+    def __init__(self, reason: str, retry: bool = True):
+        super().__init__(reason)
+        self.retry = retry  # False when asking the same model again cannot help
+
 
 @dataclass
 class Generated:
@@ -92,7 +100,7 @@ def _call_gemini(model: str, body: dict) -> str:
             403: "the AI key was not accepted",
             429: "the free AI quota is used up for now",
         }.get(response.status_code, "the AI service is having problems")
-        raise AIUnavailable(reason)
+        raise AIUnavailable(reason, retry=response.status_code not in (400, 403, 404, 429))
     try:
         parts = response.json()["candidates"][0]["content"]["parts"]
         # Skip "thought" parts: they are the model's notes, not its answer.
@@ -100,6 +108,23 @@ def _call_gemini(model: str, body: dict) -> str:
     except (KeyError, IndexError, TypeError, AttributeError, ValueError) as error:
         logger.warning("Gemini %s sent an empty or unknown reply", model)
         raise AIUnavailable("the AI did not give an answer") from error
+
+
+def _first_answer[T](ask: Callable[[str], T]) -> tuple[T, str]:
+    """Try the main model, then the backups, then the main model once more. Return (answer, model)."""
+    started = monotonic()
+    models = list(dict.fromkeys([get_settings().gemini_model, *BACKUP_MODELS]))
+    problems: dict[str, AIUnavailable] = {}
+    for model in [*models, models[0]]:
+        if model in problems and not problems[model].retry:
+            continue
+        if monotonic() - started > MAX_SECONDS:
+            break
+        try:
+            return ask(model), model
+        except AIUnavailable as error:
+            problems[model] = error
+    raise problems[models[0]]
 
 
 def _ask_gemini(model: str, prompt: str, schema: dict) -> dict:
@@ -209,12 +234,13 @@ def generate_questions(
     reason = "no AI key is configured on this server"
     if settings.gemini_api_key:
         prompt = _question_prompt(course, topic, difficulty, count, material, already_used, instructions)
-        for model in dict.fromkeys([settings.gemini_model, *BACKUP_MODELS]):
-            try:
-                questions = validate_questions(_ask_gemini(model, prompt, QUESTION_SCHEMA), count)
-            except AIUnavailable as error:
-                reason = str(error)
-                continue
+        try:
+            questions, model = _first_answer(
+                lambda name: validate_questions(_ask_gemini(name, prompt, QUESTION_SCHEMA), count)
+            )
+        except AIUnavailable as error:
+            reason = str(error)
+        else:
             notice = f"{len(questions)} question(s) written by {model}. Please review them before approving."
             if len(questions) < count:
                 notice += f" You asked for {count}, but the rest did not pass our checks."
@@ -253,12 +279,18 @@ def generate_study_plan(topic: str, percentage: float, advice: str, materials: l
             "Write a friendly study plan with 3 to 5 short, practical steps in simple English. "
             "Mention only materials from that list."
         )
-        for model in dict.fromkeys([settings.gemini_model, *BACKUP_MODELS]):
+
+        def ask(model: str) -> _Plan:
             try:
-                plan = _Plan.model_validate(_ask_gemini(model, prompt, PLAN_SCHEMA))
-                return "\n".join(step.strip() for step in plan.steps), "gemini"
-            except (AIUnavailable, ValidationError):
-                continue
+                return _Plan.model_validate(_ask_gemini(model, prompt, PLAN_SCHEMA))
+            except ValidationError as error:
+                raise AIUnavailable("the AI reply was not in the expected format") from error
+
+        try:
+            plan, _ = _first_answer(ask)
+            return "\n".join(step.strip() for step in plan.steps), "gemini"
+        except AIUnavailable:
+            pass  # use the simple plan below
     steps = [
         f"Read the course materials for {topic}: {reading}." if materials else f"Go back to your {topic} notes.",
         advice or f"Write down the main ideas of {topic} in your own words.",
@@ -292,12 +324,11 @@ def chat(role: str, courses: list[str], messages: list[tuple[str, str]]) -> tupl
         ],
         "generationConfig": {"maxOutputTokens": 4096},
     }
-    problem = AIUnavailable("the AI did not give an answer")
-    for model in dict.fromkeys([settings.gemini_model, *BACKUP_MODELS]):
-        try:
-            reply = _call_gemini(model, body).strip()
-            if reply:
-                return reply, model
-        except AIUnavailable as error:
-            problem = error
-    raise problem
+
+    def ask(model: str) -> str:
+        reply = _call_gemini(model, body).strip()
+        if not reply:
+            raise AIUnavailable("the AI did not give an answer")
+        return reply
+
+    return _first_answer(ask)

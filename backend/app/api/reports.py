@@ -2,6 +2,7 @@
 
 import csv
 import io
+from datetime import UTC
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Response
@@ -109,7 +110,7 @@ def export_results(filters: Filters, db: DbSession):
                 row["total_marks"],
                 row["percentage"],
                 "Pass" if row["passed"] else "Fail",
-                row["submitted_at"].strftime("%Y-%m-%d %H:%M"),
+                row["submitted_at"].astimezone(UTC).strftime("%Y-%m-%d %H:%M"),
             ]
         )
     return Response(

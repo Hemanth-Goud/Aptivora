@@ -5,8 +5,10 @@ import os
 os.environ["DATABASE_URL"] = os.environ.get(
     "TEST_DATABASE_URL", "postgresql://aptivora:aptivora@localhost:5432/aptivora_test"
 )
+os.environ["PGTZ"] = "Asia/Kolkata"  # the database may run in any time zone
 os.environ["JWT_SECRET"] = "test-secret-that-is-only-used-by-the-tests-123456"
 os.environ["GEMINI_API_KEY"] = ""  # tests never call the real AI
+os.environ["GEMINI_MODEL"] = "gemini-3.5-flash-lite"  # do not depend on the .env of this computer
 
 import pytest
 from fastapi.testclient import TestClient
