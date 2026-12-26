@@ -52,7 +52,7 @@
 | Deployed URL that works without an evaluator's API key | Done: https://aptivora-one.vercel.app |
 | Test logins for all three roles | Done |
 | Requirement checklist, AI declaration, known limitations | Done. **Needs you:** complete the AI declaration in your own words |
-| Demonstration video, 15 minutes at most, with your voice | **Needs you:** use `docs/DEMO_SCRIPT.md` |
+| Demonstration video, 15 minutes at most, with your voice | Done: https://youtu.be/MeubJrv-YAk |
 | Demo data for all roles, courses, assessments and results | Done |
 | Assumptions documented | Done, in `README.md` |
 | No secrets in the repository | Done. `.env` files are ignored by Git |

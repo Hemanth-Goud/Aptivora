@@ -10,7 +10,7 @@ Aptivora helps instructors run courses, create assessments with AI-written quest
 | Roll number | 2311CS010341 |
 | Live application | https://aptivora-one.vercel.app |
 | API documentation | https://aptivora-api.onrender.com/docs |
-| Demonstration video | _add the video link_ |
+| Demonstration video | https://youtu.be/MeubJrv-YAk |
 
 ![Student dashboard](frontend/src/assets/student-dashboard.png)
 
