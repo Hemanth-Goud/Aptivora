@@ -8,8 +8,8 @@ Aptivora helps instructors run courses, create assessments with AI-written quest
 |---|---|
 | Submitted by | KOLA HEMANTH GOUD |
 | Roll number | 2311CS010341 |
-| Live application | _add the Vercel address after deploying_ |
-| API documentation | _add the Render address after deploying_ + `/docs` |
+| Live application | https://aptivora-one.vercel.app |
+| API documentation | https://aptivora-api.onrender.com/docs |
 | Demonstration video | _add the video link_ |
 
 ![Student dashboard](frontend/src/assets/student-dashboard.png)

@@ -37,10 +37,10 @@
 | Frontend | Done | React |
 | Backend | Done | Python with FastAPI |
 | Database | Done | PostgreSQL |
-| AI integration | Done. **Needs you:** add the key in the hosting settings | Google Gemini API |
-| Version control | **Needs you** | GitHub repository |
+| AI integration | Done, the key is set in the hosting settings | Google Gemini API |
+| Version control | Done | GitHub repository |
 | Responsive web design | Done | Every page checked at 1440 px and 390 px wide |
-| Hosting | **Needs you** | Vercel, Render and Neon, prepared in `docs/DEPLOYMENT.md` |
+| Hosting | Done | Vercel, Render and Neon. The steps are in `docs/DEPLOYMENT.md` |
 
 ## Submission (assignment sections 6, 7 and 8)
 
@@ -49,7 +49,7 @@
 | Full name and roll number | Done: at the top of `README.md` |
 | Public GitHub repository | **Needs you:** private while building, public when submitting |
 | README with installation and execution steps | Done |
-| Deployed URL that works without an evaluator's API key | **Needs you:** follow `docs/DEPLOYMENT.md` |
+| Deployed URL that works without an evaluator's API key | Done: https://aptivora-one.vercel.app |
 | Test logins for all three roles | Done |
 | Requirement checklist, AI declaration, known limitations | Done. **Needs you:** complete the AI declaration in your own words |
 | Demonstration video, 15 minutes at most, with your voice | **Needs you:** use `docs/DEMO_SCRIPT.md` |
